@@ -1502,6 +1502,7 @@ fn processSource(
         tree.dump(.{
             .mode = try d.detectMode(stdout.file),
             .writer = &stdout.interface,
+            .style = .reset,
         }) catch {};
     }
 
@@ -1569,10 +1570,11 @@ fn processSource(
             ir.dump(gpa, .{
                 .mode = try d.detectMode(stdout.file),
                 .writer = &stdout.interface,
+                .style = .reset,
             }) catch {};
         }
 
-        var render_errors: Ir.Renderer.ErrorList = .{};
+        var render_errors: Ir.Renderer.ErrorList = .empty;
         defer {
             for (render_errors.values()) |msg| gpa.free(msg);
             render_errors.deinit(gpa);

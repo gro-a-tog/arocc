@@ -64,6 +64,7 @@ pub fn main(init: process.Init.Minimal) u8 {
         .output = .{ .to_writer = .{
             .mode = std.Io.Terminal.Mode.detect(io, stderr.file, false, false) catch .no_color,
             .writer = &stderr.interface,
+            .style = .reset,
         } },
     };
 
