@@ -2,6 +2,14 @@
 
 # Aro
 
+This is a fork of [arocc](https://codeberg.org/ziglang/arocc), the Zig
+project's copy of [Aro](https://github.com/Vexu/arocc), that keeps it building
+with Zig master. It is upstream commit 37359704 with only the changes that
+later Zig master builds need. It is tested with Zig 0.18.0-dev.1823+397917c62,
+the minimum version in `build.zig.zon`. The
+[translate-c fork](https://github.com/gro-a-tog/translate-c) depends on it.
+Fetch the `zig-master` branch: `zig fetch --save git+https://github.com/gro-a-tog/arocc#zig-master`.
+
 A C compiler with the goal of providing fast compilation and low memory usage with good diagnostics.
 
 The project intends to support standard C and all common extensions:
